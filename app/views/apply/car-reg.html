@@ -17,8 +17,13 @@
                 Enter the vehicle registration (number plate):
               </label>
             </h1>
-            <input class="govuk-input" id="event-name" name="eventName" type="text">
           </div>
+          {{ govukInput({
+            class: "govuk-input",
+            id: "car-reg",
+            name: "car-reg",
+            value: data['car-reg']
+          }) }}
 
       {{ govukButton({ text: "Continue" }) }}
 

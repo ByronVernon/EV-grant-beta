@@ -10,63 +10,46 @@
 <div class="govuk-grid-row">
 <div class="govuk-grid-column-two-thirds">
 
-  <form method="post" action="/apply/car-type">
-      <div class="govuk-form-group">
-          <h1 class="govuk-label-wrapper">
-            <label class="govuk-label govuk-label--l" for="event-name">
-              Are these vehicle details correct? 
-            </label>
-          </h1>
-        
-        <dl class="govuk-summary-list">
-          <div class="govuk-summary-list__row">
-            <dt class="govuk-summary-list__key">
-              Registration
-            </dt>
-            <dd class="govuk-summary-list__value">
-              LN68 UZH
-            </dd>
-          </div>
-          <div class="govuk-summary-list__row">
-            <dt class="govuk-summary-list__key">
-              Make
-            </dt>
-            <dd class="govuk-summary-list__value">
-            Kia
-            </dd>
-          </div>
-          <div class="govuk-summary-list__row">
-            <dt class="govuk-summary-list__key">
-              Model
-            </dt>
-            <dd class="govuk-summary-list__value">
-              EV3
-            </dd>
-          </div>
-          <div class="govuk-summary-list__row">
-            <dt class="govuk-summary-list__key">
-              Colour
-            </dt>
-            <dd class="govuk-summary-list__value">
-              Grey
-            </dd>
-          </div>
-        </dl>
-        <div>
-          <div class="govuk-radios govuk-radios--inline" data-module="govuk-radios">
-            <div class="govuk-radios__item">
-              <input class="govuk-radios__input" id="changedName" name="changedName" type="radio" value="yes">
-              <label class="govuk-label govuk-radios__label" for="changedName">
-                Yes
-              </label>
-            </div>
-            <div class="govuk-radios__item">
-              <input class="govuk-radios__input" id="changedName-2" name="changedName" type="radio" value="no">
-              <label class="govuk-label govuk-radios__label" for="changedName-2">
-                No
-              </label>
-            </div>
-          </div>
+  <form method="post" action="/apply/postcode">
+    <div class="govuk-grid-row">
+      <div class="govuk-grid-column-two-thirds">
+    
+        <h1 class="govuk-heading-l">Are these vehicle details correct?</h1>
+    
+        {{ govukSummaryList({
+          rows: [
+            {
+              key: { text: "Car registration" },
+              value: { text: data["car-reg"] }
+            },
+            {
+              key: { text: "Make" },
+              value: { text: "Kia" }
+            },
+            {
+              key: { text: "Model" },
+              value: { text: "EV3"}
+            },
+            {
+              key: { text: "Colour" },
+              value: { text: "Grey" }
+            }
+          ]
+        }) }}
+        {{ govukRadios({
+          classes: "govuk-radios--inline",
+          name: "detailsCorrect",
+          items: [
+            {
+              value: "yes",
+              text: "Yes"
+            },
+            {
+              value: "no",
+              text: "No"
+            }
+          ]
+        }) }}
 
     {{ govukButton({ text: "Continue" }) }}
     </div>
