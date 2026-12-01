@@ -1,0 +1,37 @@
+
+njk
+{% extends "layouts/main.html" %}
+
+{% set pageName = "Check approved installers" %}
+
+{% block beforeContent %}
+  {{ govukBackLink({ text: "Back", href: "javascript:history.back()" }) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <form method="post" action="/apply/eligibility-start">
+
+      <h1 class="govuk-heading-l">Check approved installers</h1>
+      <p class="govuk-body">You can only get a grant if your charge point is fitted by one of these approved installers:</p>
+      <ul class="govuk-list govuk-list--bullet">
+        <li>ChargePoint Pros</li>
+        <li>EcoVolt Installations</li>
+        <li>GreenCharge Ltd</li>
+        <li>PowerUp Services</li>
+        <li>VoltMasters</li>
+      </ul>
+
+      <p class="govuk-body">You also need to meet the other grant rules, for example for your vehicle, 
+        your parking and where you live. </p>
+
+    
+      {{ govukButton({ text: "Check if you are eligible for a grant" }) }}
+
+    </form>
+
+  </div>
+</div>
+{% endblock %}
