@@ -1,5 +1,4 @@
 
-njk
 {% extends "layouts/main.html" %}
 
 {% set pageName = "What is your postcode?" %}
@@ -13,10 +12,7 @@ njk
   <div class="govuk-grid-column-two-thirds">
 
     <form method="post" action="/apply/address">
-
-
-      {% from "govuk/components/input/macro.njk" import govukInput %}
-
+      
       {{ govukInput({
         label: {
           text: "What is your postcode?",

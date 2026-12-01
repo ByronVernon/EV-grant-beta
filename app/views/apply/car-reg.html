@@ -1,6 +1,6 @@
 {% extends "layouts/main.html" %}
 
-{% set pageName = "car-reg" %}
+{% set pageName = "What is the vehicle registration?" %}
 
 {% block beforeContent %}
   {{ govukBackLink({ text: "Back", href: "javascript:history.back()" }) }}
@@ -11,19 +11,20 @@
   <div class="govuk-grid-column-two-thirds">
 
     <form method="post" action="/apply/car-type">
-        <div class="govuk-form-group">
-            <h1 class="govuk-label-wrapper">
-              <label class="govuk-label govuk-label--l" for="event-name">
-                Enter the vehicle registration (number plate):
-              </label>
-            </h1>
-          </div>
-          {{ govukInput({
-            class: "govuk-input",
-            id: "car-reg",
-            name: "car-reg",
-            value: data['car-reg']
-          }) }}
+
+      {{ govukInput({
+        label: {
+          text: "Enter the vehicle registration (number plate)",
+          isPageHeading: true,
+          classes: "govuk-label--l"
+        },
+        id: "car-reg",
+        name: "car-reg",
+        value: data["car-reg"],
+        classes: "govuk-input--width-10",
+        spellcheck: false,
+        autocomplete: "off"
+      }) }}
 
       {{ govukButton({ text: "Continue" }) }}
 

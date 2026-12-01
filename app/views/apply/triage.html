@@ -1,7 +1,6 @@
-njk
 {% extends "layouts/main.html" %}
 
-{% set pageName = "triage" %}
+{% set pageName = "What would you like to do?" %}
 
 {% block beforeContent %}
   {{ govukBackLink({ text: "Back", href: "javascript:history.back()" }) }}
@@ -14,8 +13,8 @@ njk
     <form method="post" action="/apply/eligibility-start">
 
       {{ govukRadios({
-        name: "vehicleType",
-        value: data["vehicleType"],
+        name: "whatToDo",
+        value: data["whatToDo"],
         fieldset: {
           legend: {
             text: "What would you like to do?",
