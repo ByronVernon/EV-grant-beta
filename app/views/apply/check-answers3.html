@@ -1,0 +1,51 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName = "Check your answers before you submit your installation details" %}
+
+{% set months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"] %}
+{% set installationDate = [data["installationDate-day"], months[(data["installationDate-month"] | int) - 1], data["installationDate-year"]] | join(" ") %}
+{% set cost = ("£" + data["installationCost"]) if data["installationCost"] else "" %}
+{% set bankDetails = (data["accountName"] | escape) + "<br>" + (data["sortCode"] | escape) + "<br>" + (data["accountNumber"] | escape) %}
+
+{% block beforeContent %}
+  {{ govukBackLink({ text: "Back", href: "javascript:history.back()" }) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-l">Check your answers before you submit your installation details</h1>
+
+    {{ govukSummaryList({
+      rows: [
+        {
+          key: { text: "Installer" },
+          value: { text: data["installer"] },
+          actions: { items: [{ href: "/apply/which-installer", text: "Change", visuallyHiddenText: "installer" }] }
+        },
+        {
+          key: { text: "Installation date" },
+          value: { text: installationDate },
+          actions: { items: [{ href: "/apply/installation-date", text: "Change", visuallyHiddenText: "installation date" }] }
+        },
+        {
+          key: { text: "Cost" },
+          value: { text: cost },
+          actions: { items: [{ href: "/apply/installation-cost", text: "Change", visuallyHiddenText: "cost" }] }
+        },
+        {
+          key: { text: "Bank details" },
+          value: { html: bankDetails },
+          actions: { items: [{ href: "/apply/bank-details", text: "Change", visuallyHiddenText: "bank details" }] }
+        }
+      ]
+    }) }}
+
+    <form method="post" action="/apply/installation-submitted">
+      {{ govukButton({ text: "Submit" }) }}
+    </form>
+
+  </div>
+</div>
+{% endblock %}

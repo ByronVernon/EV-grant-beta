@@ -15,5 +15,6 @@ Use [GOV.UK Design System](https://design-system.service.gov.uk/components/) com
 | `govukFileUpload` | Upload a file |
 | `govukPasswordInput` | Enter a password |
 | `govukTable` | List of messages |
+| `govukDateInput` | Enter a date |
 
 Add a row when you use a new component.

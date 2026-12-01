@@ -1,0 +1,64 @@
+{% extends "layouts/main.html" %}
+
+{% set showError = data["showError"] == "true" %}
+{% set pageName = ("Error: " if showError else "") + "Enter your bank details" %}
+
+{% block beforeContent %}
+  {{ govukBackLink({ text: "Back", href: "javascript:history.back()" }) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {% if showError %}
+      {{ govukErrorSummary({
+        titleText: "There is a problem",
+        errorList: [
+          { text: "Enter a sort code", href: "#sortCode" }
+        ]
+      }) }}
+    {% endif %}
+
+    <h1 class="govuk-heading-l">Enter your bank details</h1>
+
+    <p class="govuk-body">We'll pay the grant into this account once your application is approved.</p>
+
+    <form method="post" action="/apply/check-answers3">
+
+      {{ govukInput({
+        label: { text: "Name on the account" },
+        id: "accountName",
+        name: "accountName",
+        value: data["accountName"]
+      }) }}
+
+      {{ govukInput({
+        label: { text: "Sort code" },
+        hint: { text: "Must be 6 digits long" },
+        id: "sortCode",
+        name: "sortCode",
+        value: data["sortCode"],
+        classes: "govuk-input--width-5",
+        inputmode: "numeric",
+        spellcheck: false,
+        errorMessage: { text: "Enter a sort code" } if showError
+      }) }}
+
+      {{ govukInput({
+        label: { text: "Account number" },
+        hint: { text: "Must be between 6 and 8 digits long" },
+        id: "accountNumber",
+        name: "accountNumber",
+        value: data["accountNumber"],
+        classes: "govuk-input--width-10",
+        inputmode: "numeric"
+      }) }}
+
+      {{ govukButton({ text: "Continue" }) }}
+
+    </form>
+
+  </div>
+</div>
+{% endblock %}
