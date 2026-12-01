@@ -1,0 +1,25 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName = "Installation details submitted" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {{ govukPanel({
+      titleText: "Installation details submitted",
+      text: "We have sent you a confirmation email"
+    }) }}
+
+    <h2 class="govuk-heading-m">What happens next</h2>
+    <p class="govuk-body">We will ask your installer to confirm the details, then review your application.</p>
+    <p class="govuk-body">You will get an email with our decision. This may take up to 5 working days.</p>
+    <p class="govuk-body">You can check progress in your account at any time.</p>
+
+    <p class="govuk-body">
+      <a class="govuk-link" href="/apply/account-home">Return to account home</a>
+    </p>
+
+  </div>
+</div>
+{% endblock %}

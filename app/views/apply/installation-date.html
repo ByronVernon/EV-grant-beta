@@ -1,0 +1,39 @@
+{% extends "layouts/main.html" %}
+
+{% set pageName = "When was the charge point installed?" %}
+
+{% block beforeContent %}
+  {{ govukBackLink({ text: "Back", href: "javascript:history.back()" }) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <form method="post" action="/apply/installation-cost">
+
+      {{ govukDateInput({
+        id: "installationDate",
+        namePrefix: "installationDate",
+        fieldset: {
+          legend: {
+            text: "When was the charge point installed?",
+            isPageHeading: true,
+            classes: "govuk-fieldset__legend--l"
+          }
+        },
+        hint: { text: "For example, 27 3 2026" },
+        items: [
+          { name: "day", classes: "govuk-input--width-2", value: data["installationDate-day"] },
+          { name: "month", classes: "govuk-input--width-2", value: data["installationDate-month"] },
+          { name: "year", classes: "govuk-input--width-4", value: data["installationDate-year"] }
+        ]
+      }) }}
+
+      {{ govukButton({ text: "Continue" }) }}
+
+    </form>
+
+  </div>
+</div>
+{% endblock %}

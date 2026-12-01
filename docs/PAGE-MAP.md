@@ -24,6 +24,12 @@ Update this when you add or change a page.
 | `/apply/account-home` | `/apply/triage` |
 | `/apply/account-home` | `/` (sign out) |
 | `/apply/messages` | End |
+| `/apply/which-installer` | `/apply/installation-date` |
+| `/apply/installation-date` | `/apply/installation-cost` |
+| `/apply/installation-cost` | `/apply/bank-details` |
+| `/apply/bank-details` | `/apply/check-answers3` |
+| `/apply/check-answers3` | `/apply/installation-submitted` |
+| `/apply/installation-submitted` | `/apply/account-home` |
 | `/apply/question-1` | `/apply/check-answers` |
 | `/apply/check-answers` | `/apply/confirmation` |
 | `/apply/confirmation` | End |
