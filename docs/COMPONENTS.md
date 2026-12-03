@@ -16,5 +16,6 @@ Use [GOV.UK Design System](https://design-system.service.gov.uk/components/) com
 | `govukPasswordInput` | Enter a password |
 | `govukTable` | List of messages |
 | `govukDateInput` | Enter a date |
+| `govukSelect` | Choose from a list |
 
 Add a row when you use a new component.

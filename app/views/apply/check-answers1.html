@@ -1,4 +1,3 @@
-njk
 {% extends "layouts/main.html" %}
 
 {% set pageName = "Check your answers" %}
@@ -18,54 +17,25 @@ njk
         {
           key: { text: "Car registration" },
           value: { text: data["car-reg"] },
-          actions: {
-            items: [
-              {
-                href: "/apply/car-reg",
-                text: "Change",
-                visuallyHiddenText: "car registration"
-              }
-            ]
-          }
+          actions: { items: [{ href: "/apply/car-reg", text: "Change", visuallyHiddenText: "car registration" }] }
         },
         {
           key: { text: "Make/model" },
-          value: { text: "Kia EV3"},
-          actions: {
-            items: [
-              {
-                href: "/apply/car-type",
-                text: "Change",
-                visuallyHiddenText: "make/model"
-              }
-            ]
-          }
+          value: { text: "Kia EV3" }
         },
         {
           key: { text: "Colour" },
-          value: { text: "Grey" },
-          actions: {
-            items: [
-              {
-                href: "/apply/car-type",
-                text: "Change",
-                visuallyHiddenText: "colour"
-              }
-            ]
-          }
+          value: { text: "Grey" }
+        },
+        {
+          key: { text: "Postcode" },
+          value: { text: data["postcode"] },
+          actions: { items: [{ href: "/apply/postcode", text: "Change", visuallyHiddenText: "postcode" }] }
         },
         {
           key: { text: "Address" },
-          value: { text: data["postcode"] },
-          actions: {
-            items: [
-              {
-                href: "/apply/address",
-                text: "Change",
-                visuallyHiddenText: "address"
-              }
-            ]
-          }
+          value: { text: data["address"] | capitalize },
+          actions: { items: [{ href: "/apply/address", text: "Change", visuallyHiddenText: "address" }] }
         }
       ]
     }) }}
