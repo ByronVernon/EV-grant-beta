@@ -23,15 +23,16 @@
         value: data["address"],
         label: { text: "Select your address" },
         items: [
-          { value: "choose", text: "Select address" },
-          { value: "england", text: "England" },
-          { value: "scotland", text: "Scotland" },
-          { value: "wales", text: "Wales" }
+          { value: "", text: "Select address" },
+          { value: "1 Example Street, Sampletown", text: "1 Example Street, Sampletown" },
+          { value: "2 Example Street, Sampletown", text: "2 Example Street, Sampletown" },
+          { value: "3 Example Street, Sampletown", text: "3 Example Street, Sampletown" },
+          { value: "4 Example Street, Sampletown", text: "4 Example Street, Sampletown" }
         ]
       }) }}
 
       <p class="govuk-body">
-        <a class="govuk-link" href="/manual-address-entry">My address is not in this list</a>
+        <a class="govuk-link" href="#">My address is not in this list</a>
       </p>
 
       {{ govukButton({ text: "Continue" }) }}
